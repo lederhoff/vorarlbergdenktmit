@@ -18,6 +18,7 @@ def test_initiator_can_update(client, organisation):
     assert response.status_code == 200
     data = {
         "title": "Organisation platform title",
+        "accent_color": "#3C7D23",
         "language": "de",
         "en": "en",
         "en__description": "some very short description of the organisation",
@@ -34,6 +35,7 @@ def test_initiator_can_update(client, organisation):
     organisation.refresh_from_db()
     organisation.get_translation("en").refresh_from_db()
     assert organisation.title == "Organisation platform title"
+    assert organisation.accent_color == "#3C7D23"
     assert organisation.language == "de"
     with switch_language(organisation, "en"):
         assert (

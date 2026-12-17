@@ -3,6 +3,7 @@ import os
 import pytest
 from dateutil.parser import parse
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.urls import reverse
 from freezegun import freeze_time
 
@@ -227,3 +228,38 @@ def test_get_projects_list(
         # assert sorting: latest end date ->  earliest end date
         assert past_projects[0] == project_past2
         assert past_projects[1] == project_past1
+
+
+@pytest.mark.django_db
+def test_accent_color_accepts_hex_and_empty(organisation_factory):
+    assert organisation_factory(accent_color="").full_clean() is None
+    assert organisation_factory(accent_color="#3C7D23").full_clean() is None
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("value", ["3C7D23", "#3C7", "green", "#GGGGGG"])
+def test_accent_color_rejects_invalid_values(organisation_factory, value):
+    organisation = organisation_factory(accent_color=value)
+    with pytest.raises(ValidationError):
+        organisation.full_clean()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "accent,contrast",
+    [("", ""), ("#E60000", "#ffffff"), ("#3C7D23", "#ffffff"), ("#AAC80F", "#000000")],
+)
+def test_accent_contrast_color(organisation_factory, accent, contrast):
+    organisation = organisation_factory(accent_color=accent)
+    assert organisation.accent_contrast_color == contrast
+
+
+@pytest.mark.django_db
+def test_accent_color_is_rendered_on_organisation_page(client, organisation_factory):
+    organisation = organisation_factory(accent_color="#3C7D23")
+    response = client.get(organisation.get_absolute_url())
+    assert "--area-accent: #3C7D23;" in response.content.decode()
+
+    plain = organisation_factory()
+    response = client.get(plain.get_absolute_url())
+    assert "--area-accent:" not in response.content.decode()

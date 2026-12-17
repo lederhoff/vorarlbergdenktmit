@@ -1,6 +1,7 @@
 from autoslug import AutoSlugField
 from django.conf import settings
 from django.contrib.sites.models import Site
+from django.core.validators import RegexValidator
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
@@ -105,6 +106,22 @@ class Organisation(TranslatableModel):
         blank=True,
         help_text=_("Author, which is displayed in the header image."),
     )
+    accent_color = models.CharField(
+        max_length=7,
+        blank=True,
+        verbose_name=_("Accent colour"),
+        help_text=_(
+            "Colour used for accents such as bars, buttons and markers in "
+            "your area of the platform. Enter a hex value like #3C7D23. "
+            "Leave empty to use the platform colour."
+        ),
+        validators=[
+            RegexValidator(
+                regex=r"^#[0-9A-Fa-f]{6}$",
+                message=_("Enter a colour as a six-digit hex value, e.g. #3C7D23."),
+            )
+        ],
+    )
     twitter_handle = models.CharField(
         max_length=100,
         blank=True,
@@ -191,6 +208,26 @@ class Organisation(TranslatableModel):
 
     def __str__(self):
         return self.name
+
+    @property
+    def accent_contrast_color(self):
+        """Return black or white, whichever is more readable on the accent."""
+        if not self.accent_color:
+            return ""
+
+        def channel(value):
+            value = value / 255
+            if value <= 0.03928:
+                return value / 12.92
+            return ((value + 0.055) / 1.055) ** 2.4
+
+        red, green, blue = (int(self.accent_color[i : i + 2], 16) for i in (1, 3, 5))
+        luminance = (
+            0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue)
+        )
+        contrast_white = 1.05 / (luminance + 0.05)
+        contrast_black = (luminance + 0.05) / 0.05
+        return "#ffffff" if contrast_white >= contrast_black else "#000000"
 
     @cached_property
     def projects(self):

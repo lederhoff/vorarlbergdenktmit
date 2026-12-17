@@ -162,6 +162,7 @@ class OrganisationForm(forms.ModelForm):
             "logo",
             "image",
             "image_copyright",
+            "accent_color",
             "url",
             "twitter_handle",
             "facebook_handle",

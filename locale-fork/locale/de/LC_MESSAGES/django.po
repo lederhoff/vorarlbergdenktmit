@@ -40,3 +40,12 @@ msgstr "von"
 
 msgid "Source code"
 msgstr "Quellcode"
+
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgid "Colour used for accents such as bars, buttons and markers in your area of the platform. Enter a hex value like #3C7D23. Leave empty to use the platform colour."
+msgstr "Farbe für Akzente wie Balken, Buttons und Markierungen in Ihrem Bereich der Plattform. Geben Sie einen Hex-Wert wie #3C7D23 ein. Leer lassen, um die Plattformfarbe zu verwenden."
+
+msgid "Enter a colour as a six-digit hex value, e.g. #3C7D23."
+msgstr "Geben Sie die Farbe als sechsstelligen Hex-Wert ein, z. B. #3C7D23."

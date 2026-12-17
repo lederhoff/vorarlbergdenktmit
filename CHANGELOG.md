@@ -9,6 +9,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ### Added
 
+- Organisations: optional accent colour per organisation, used for bars, tabs, primary buttons and progress markers within that organisation's area; text contrast (black or white) is derived automatically
 - Learning Nuggets: ported the Learning Center with category nuggets, help sidebar and video block
 - Learning Nuggets: live search in the help sidebar
 - Learning Nuggets: editors can link a nugget to Wagtail pages and to platform pages (organisation, project, project dashboard, project settings, moderation dashboard and each of the ten module types). Linked nuggets are suggested at the top of the help sidebar on those pages (ST-3303)

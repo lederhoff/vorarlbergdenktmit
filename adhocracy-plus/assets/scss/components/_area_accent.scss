@@ -1,0 +1,55 @@
+// Per-organisation accent colour. The custom properties are overwritten inline in base.html when the current
+// organisation defines an accent colour; otherwise the platform colour
+// applies. The accent is only used for backgrounds and borders, never as a
+// text colour on white, so that light accent colours stay readable.
+:root {
+    --area-accent: #{$brand-primary};
+    --area-accent-contrast: #{$white};
+}
+
+.u-page-ribbon {
+    background: var(--area-accent);
+}
+
+.tablist {
+    border-bottom-color: var(--area-accent);
+}
+
+.tab.active {
+    border-color: var(--area-accent);
+}
+
+.header-lower__nav-item .is-active {
+    border-bottom-color: var(--area-accent);
+}
+
+.status-bar__active-fill,
+.poll-progress__bar {
+    background-color: var(--area-accent);
+}
+
+.item-detail--bottom-divider {
+    border-bottom-color: var(--area-accent);
+}
+
+.project-detail__module-timeline:not([hidden]) {
+    --timeline-running-color: var(--area-accent);
+}
+
+.btn.btn--primary {
+    border-color: var(--area-accent);
+}
+
+.btn.btn--primary-filled {
+    background-color: var(--area-accent);
+    border-color: var(--area-accent);
+    color: var(--area-accent-contrast);
+
+    &:hover,
+    &:active {
+        background-color: var(--area-accent);
+        border-color: var(--area-accent);
+        color: var(--area-accent-contrast);
+        filter: brightness(0.9);
+    }
+}
