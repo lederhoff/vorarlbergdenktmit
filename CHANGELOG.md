@@ -9,6 +9,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ### Added
 
+- Test server deployment in `deploy/testserver/`: compose overlay with Caddy (HTTPS, password protection, no indexing), `settings/testserver.py`, setup script for a fresh Ubuntu server, a visible test system notice, and the management commands `setup_test_instance` and `create_verified_user`
 - Management command `create_demo_content`: creates two fictional example organisations with one published project each (text review of a strategy draft, brainstorming) for test instances; idempotent, demo authors cannot log in
 - Organisations: optional accent colour per organisation, used for bars, tabs, primary buttons and progress markers within that organisation's area; text contrast (black or white) is derived automatically
 - Learning Nuggets: ported the Learning Center with category nuggets, help sidebar and video block

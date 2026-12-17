@@ -1,0 +1,8 @@
+// Notice bar shown on every page of a test instance (TEST_SYSTEM_NOTICE).
+.test-system-notice {
+    background-color: $text-color;
+    color: $white;
+    font-size: $font-size-sm;
+    padding: 0.4rem 1rem;
+    text-align: center;
+}

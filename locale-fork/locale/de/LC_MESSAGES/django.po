@@ -73,3 +73,9 @@ msgstr "Idee prüfen und absenden"
 
 msgid "Make sure everything is right, you can add more contact details if desired"
 msgstr "Prüfen Sie Ihre Angaben. Auf Wunsch können Sie Kontaktdaten ergänzen."
+
+msgid "Test system"
+msgstr "Testsystem"
+
+msgid "This is not an official service of the State of Vorarlberg. All content is for testing only."
+msgstr "Dies ist kein offizielles Angebot des Landes Vorarlberg. Alle Inhalte dienen nur zum Testen."

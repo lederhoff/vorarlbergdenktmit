@@ -1,0 +1,63 @@
+# Overlay for a small, password-protected test server.
+#
+# Use together with the base file and never with docker-compose.override.yml
+# (which publishes port 8004 directly):
+#
+#   docker compose --env-file /etc/vorarlberg-mitdenken/env \
+#     -f docker-compose.yml -f deploy/testserver/docker-compose.yml \
+#     --profile workers up -d --build
+#
+# See deploy/testserver/setup.sh, which creates the env file and Caddyfile.
+
+services:
+  web:
+    restart: unless-stopped
+    environment: &testserver_env
+      DJANGO_SETTINGS_MODULE: adhocracy-plus.config.settings.testserver
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN}
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-}
+      # no development fixtures on the test server
+      LOAD_FIXTURES: "0"
+    mem_limit: 768m
+    memswap_limit: 1536m
+
+  worker:
+    restart: unless-stopped
+    environment:
+      <<: *testserver_env
+      RUN_MIGRATIONS: "0"
+    mem_limit: 512m
+    memswap_limit: 1536m
+
+  db-aplus:
+    restart: unless-stopped
+    mem_limit: 384m
+    memswap_limit: 768m
+
+  redis-aplus:
+    restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 256m
+
+  proxy:
+    image: caddy:2.10
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ${CADDYFILE:?set CADDYFILE}:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 128m
+
+volumes:
+  caddy_data:
+  caddy_config:

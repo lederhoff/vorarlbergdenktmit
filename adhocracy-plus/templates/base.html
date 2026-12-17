@@ -66,6 +66,13 @@
     {% wagtailuserbar %}
         <a href="#main" class="visually-hidden-focusable">{% translate "Skip to content" %}</a>
 
+        {% if TEST_SYSTEM_NOTICE %}
+        <div class="test-system-notice" role="note">
+            <strong>{% translate "Test system" %}</strong>
+            {% translate "This is not an official service of the State of Vorarlberg. All content is for testing only." %}
+        </div>
+        {% endif %}
+
         {% block header %}
         {% include 'header.html' %}
         {% endblock header %}
