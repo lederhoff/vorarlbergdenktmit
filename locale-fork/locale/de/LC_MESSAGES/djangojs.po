@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Share your thoughts"
+msgstr "Teilen Sie Ihre Gedanken"
+
+msgid "Reply to the comment"
+msgstr "Auf den Kommentar antworten"

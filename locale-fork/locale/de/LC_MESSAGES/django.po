@@ -49,3 +49,27 @@ msgstr "Farbe für Akzente wie Balken, Buttons und Markierungen in Ihrem Bereich
 
 msgid "Enter a colour as a six-digit hex value, e.g. #3C7D23."
 msgstr "Geben Sie die Farbe als sechsstelligen Hex-Wert ein, z. B. #3C7D23."
+
+msgid "Submit a new idea"
+msgstr "Neue Idee einreichen"
+
+msgid "Step %%(current)s of %%(total)s"
+msgstr "Schritt %%(current)s von %%(total)s"
+
+msgid "Describe your idea"
+msgstr "Beschreiben Sie Ihre Idee"
+
+msgid "Be clear and concise to help others understand your suggestion."
+msgstr "Formulieren Sie klar und knapp, damit andere Ihren Vorschlag verstehen."
+
+msgid "Add details"
+msgstr "Details ergänzen"
+
+msgid "Helps others find and understand better your idea"
+msgstr "So finden und verstehen andere Ihre Idee leichter."
+
+msgid "Idea review and submit"
+msgstr "Idee prüfen und absenden"
+
+msgid "Make sure everything is right, you can add more contact details if desired"
+msgstr "Prüfen Sie Ihre Angaben. Auf Wunsch können Sie Kontaktdaten ergänzen."

@@ -130,7 +130,7 @@ def test_account_deletion(client, user):
     assert not User.objects.filter(pk=user.pk).exists()
     assert len(mail.outbox) == 1
     assert mail.outbox[0].subject == (
-        "Confirmation: Deletion of Your Account on " "adhocracy+"
+        "Confirmation: Deletion of Your Account on " "Vorarlberg mitdenken"
     )
     # assert that user is redirected to homepage
     assert redirect_target(response) == "landing_page"

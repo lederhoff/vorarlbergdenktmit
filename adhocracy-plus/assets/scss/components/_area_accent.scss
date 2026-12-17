@@ -1,10 +1,12 @@
 // Per-organisation accent colour. The custom properties are overwritten inline in base.html when the current
 // organisation defines an accent colour; otherwise the platform colour
-// applies. The accent is only used for backgrounds and borders, never as a
-// text colour on white, so that light accent colours stay readable.
+// applies. --area-accent is used for backgrounds and borders,
+// --area-accent-contrast for text on the accent and --area-accent-text for
+// coloured text on white (falls back to dark text for light accent colours).
 :root {
     --area-accent: #{$brand-primary};
     --area-accent-contrast: #{$white};
+    --area-accent-text: #{$brand-primary};
 }
 
 .u-page-ribbon {
@@ -52,4 +54,33 @@
         color: var(--area-accent-contrast);
         filter: brightness(0.9);
     }
+}
+
+.project-detail__module-action-row:has(.sticky-cta__inner) {
+    background-color: var(--area-accent);
+}
+
+.sticky-cta__text {
+    color: var(--area-accent-contrast);
+}
+
+.sticky-cta__button {
+    border-color: var(--area-accent-contrast);
+    color: var(--area-accent-contrast);
+}
+
+.phase-stepper__step--current .phase-stepper__marker {
+    background-color: var(--area-accent);
+    border-color: var(--area-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--area-accent) 15%, transparent);
+}
+
+.phase-stepper__progress-fill,
+.project-detail__status-dot {
+    background-color: var(--area-accent);
+}
+
+.list-item__status--active,
+.list-item__expand-toggle {
+    color: var(--area-accent-text);
 }

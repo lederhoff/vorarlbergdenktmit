@@ -48,7 +48,7 @@
     <link rel="stylesheet" type="text/css" href="{% static 'learning_sidebar.css' %}" />
     {% if ORGANISATION and ORGANISATION.accent_color %}
     {# per-organisation accent colour, must follow the stylesheets to override their defaults (components/_area_accent.scss) #}
-    <style>:root { --area-accent: {{ ORGANISATION.accent_color }}; --area-accent-contrast: {{ ORGANISATION.accent_contrast_color }}; }</style>
+    <style>:root { --area-accent: {{ ORGANISATION.accent_color }}; --area-accent-contrast: {{ ORGANISATION.accent_contrast_color }}; --area-accent-text: {{ ORGANISATION.accent_text_color }}; }</style>
     {% endif %}
     <script src="{% url 'javascript-catalog' %}"></script>
     <script src="{% static 'adhocracy4.js' %}"></script>

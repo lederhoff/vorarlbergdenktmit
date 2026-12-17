@@ -9,6 +9,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ### Added
 
+- Management command `create_demo_content`: creates two fictional example organisations with one published project each (text review of a strategy draft, brainstorming) for test instances; idempotent, demo authors cannot log in
 - Organisations: optional accent colour per organisation, used for bars, tabs, primary buttons and progress markers within that organisation's area; text contrast (black or white) is derived automatically
 - Learning Nuggets: ported the Learning Center with category nuggets, help sidebar and video block
 - Learning Nuggets: live search in the help sidebar
@@ -21,6 +22,8 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ### Changed
 
+- Default language is German (`LANGUAGE_CODE = "de"`); the test settings stay English. Additional German translations for the idea form and comment placeholders in `locale-fork`
+- Organisation accent colour also applies to the call-to-action bar, phase markers and list links; coloured text falls back to dark text when the accent is too light
 - Fork "Vorarlberg mitdenken": platform design follows the corporate design of the State of Vorarlberg (Vorarlberg red, Calibri with Carlito fallback, state logo), landing page and footer rewritten, default platform name changed, fork translations enabled via `locale-fork`
 - Comment section: compact layout with connected replies
 - Header: help button opens the Learning Center sidebar; the header is sticky and hides when scrolling down

@@ -263,3 +263,15 @@ def test_accent_color_is_rendered_on_organisation_page(client, organisation_fact
     plain = organisation_factory()
     response = client.get(plain.get_absolute_url())
     assert "--area-accent:" not in response.content.decode()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "accent,text",
+    [("", ""), ("#3C7D23", "#3C7D23"), ("#AAC80F", "#1a1a1a")],
+)
+def test_accent_text_color_falls_back_for_light_colours(
+    organisation_factory, accent, text
+):
+    organisation = organisation_factory(accent_color=accent)
+    assert organisation.accent_text_color == text

@@ -7,6 +7,9 @@ ACCOUNT_EMAIL_VERIFICATION = "optional"
 
 SITE_ID = 1
 
+# The platform default is German; the test suite asserts English messages.
+LANGUAGE_CODE = "en"
+
 WAGTAILADMIN_BASE_URL = "http://localhost:8004"
 
 try:

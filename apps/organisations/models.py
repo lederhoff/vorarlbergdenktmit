@@ -209,11 +209,8 @@ class Organisation(TranslatableModel):
     def __str__(self):
         return self.name
 
-    @property
-    def accent_contrast_color(self):
-        """Return black or white, whichever is more readable on the accent."""
-        if not self.accent_color:
-            return ""
+    def _accent_contrast_ratios(self):
+        """Return the WCAG contrast of the accent against white and black."""
 
         def channel(value):
             value = value / 255
@@ -225,9 +222,23 @@ class Organisation(TranslatableModel):
         luminance = (
             0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue)
         )
-        contrast_white = 1.05 / (luminance + 0.05)
-        contrast_black = (luminance + 0.05) / 0.05
+        return 1.05 / (luminance + 0.05), (luminance + 0.05) / 0.05
+
+    @property
+    def accent_contrast_color(self):
+        """Return black or white, whichever is more readable on the accent."""
+        if not self.accent_color:
+            return ""
+        contrast_white, contrast_black = self._accent_contrast_ratios()
         return "#ffffff" if contrast_white >= contrast_black else "#000000"
+
+    @property
+    def accent_text_color(self):
+        """Return the accent if it is readable as text on white (WCAG AA)."""
+        if not self.accent_color:
+            return ""
+        contrast_white, _contrast_black = self._accent_contrast_ratios()
+        return self.accent_color if contrast_white >= 4.5 else "#1a1a1a"
 
     @cached_property
     def projects(self):
