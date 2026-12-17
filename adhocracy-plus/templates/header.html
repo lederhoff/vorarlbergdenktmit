@@ -6,13 +6,11 @@
 
     <nav class="navbar navbar-expand-md">
         <div class="container position-relative">
-            <a class="navbar-brand header-upper__brand" href="{% url 'wagtail_serve' '' %}">
-                <img src="{% static 'images/adhocracy-short.svg' %}"
-                     alt="{{ settings.a4_candy_cms_settings.OrganisationSettings.platform_name }}"
-                     class="header-upper__brand-img header-upper__brand-img--short d-md-none" />
-                <img src="{% static 'images/logo.svg' %}"
-                     alt="{{ settings.a4_candy_cms_settings.OrganisationSettings.platform_name }}"
-                     class="header-upper__brand-img d-none d-md-block" />
+            <a class="navbar-brand header-upper__brand d-flex align-items-center" href="{% url 'wagtail_serve' '' %}">
+                <img src="{% static 'images/logo-vorarlberg.png' %}"
+                     alt="{% translate 'State of Vorarlberg' %}"
+                     class="header-upper__brand-img" />
+                <span class="header-upper__brand-name">{{ settings.a4_candy_cms_settings.OrganisationSettings.platform_name }}</span>
             </a>
 
             <ul class="header-upper__nav navbar-nav ms-auto">

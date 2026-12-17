@@ -169,8 +169,8 @@ ROOT_URLCONF = "adhocracy-plus.config.urls"
 LOCALE_PATHS = [
     # use the first line in branches and forks to keep the original translations
     # from main branch and overwrite or add extra translations in fork
-    # os.path.join(BASE_DIR, 'locale-fork/locale'),
-    os.path.join(BASE_DIR, "locale-source/locale")
+    os.path.join(BASE_DIR, "locale-fork/locale"),
+    os.path.join(BASE_DIR, "locale-source/locale"),
 ]
 
 TEMPLATES = [
@@ -479,7 +479,7 @@ BLEACH_LIST = {
 }
 
 # Wagtail
-WAGTAIL_SITE_NAME = "adhocracy+"
+WAGTAIL_SITE_NAME = "Vorarlberg mitdenken"
 WAGTAILIMAGES_IMAGE_MODEL = "a4_candy_cms_images.CustomImage"
 
 # adhocracy4

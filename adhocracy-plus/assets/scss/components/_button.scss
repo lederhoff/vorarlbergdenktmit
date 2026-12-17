@@ -363,7 +363,7 @@
 }
 
 .btn--gradient {
-    background: linear-gradient(87.8deg, #1DD1E2 -55.03%, #2E1DE2 236.57%);
+    background: linear-gradient(87.8deg, #E60000 0%, #E60000 100%);
 
     a {
         text-decoration: none;
@@ -372,7 +372,7 @@
 
 .btn--gradient-border {
     border: 2px solid transparent;
-    border-image: linear-gradient(87.8deg, #1DD1E2 -55.03%, #2E1DE2 236.57%);
+    border-image: linear-gradient(87.8deg, #E60000 0%, #E60000 100%);
     border-image-slice: 1;
     cursor: pointer;
 

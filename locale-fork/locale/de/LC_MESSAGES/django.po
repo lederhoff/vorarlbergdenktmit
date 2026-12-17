@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Help shape Vorarlberg"
+msgstr "Vorarlberg mitgestalten"
+
+msgid "The participation platform of the State of Vorarlberg, its municipalities and regions."
+msgstr "Die Beteiligungsplattform des Landes Vorarlberg, seiner Gemeinden und Regionen."
+
+msgid "Contribute ideas, discuss proposals and have your say on current projects."
+msgstr "Bringen Sie Ideen ein, diskutieren Sie Vorschläge und reden Sie bei aktuellen Vorhaben mit."
+
+msgid "Create an account"
+msgstr "Konto erstellen"
+
+msgid "How participation works"
+msgstr "So funktioniert Beteiligung"
+
+msgid "Participation formats"
+msgstr "Beteiligungsformate"
+
+msgid "How you can take part"
+msgstr "So können Sie mitwirken"
+
+msgid "State of Vorarlberg"
+msgstr "Land Vorarlberg"
+
+msgid "is the digital participation platform for Vorarlberg."
+msgstr "ist die digitale Beteiligungsplattform für Vorarlberg."
+
+msgid "Built on the open source software"
+msgstr "Basiert auf der Open-Source-Software"
+
+msgid "by"
+msgstr "von"
+
+msgid "Source code"
+msgstr "Quellcode"

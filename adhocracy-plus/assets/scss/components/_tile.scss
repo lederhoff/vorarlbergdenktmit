@@ -58,6 +58,9 @@
     min-height: 5rem;
     background-size: contain;
     background-position: center;
+
+    // neutral dark grey for icon tiles, matching the blueprint icons
+    background-color: $brand-tertiary;
 }
 
 .tile__image--fill {

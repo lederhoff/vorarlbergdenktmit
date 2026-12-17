@@ -1,8 +1,8 @@
 {% load i18n static %}
 {% get_current_language as LANGUAGE_CODE %}
 
-<div class="lp-modules lp-section">
-    {% include "section_header.html" with header=_("Our Modules") subheader=_("Empowering Your Digital Initiatives") %}
+<div class="lp-modules lp-section" id="participation-formats">
+    {% include "section_header.html" with header=_("Participation formats") subheader=_("How you can take part") %}
     {% include "modules_dropdown.html" %}
     
     <!-- Desktop Buttons -->
@@ -35,7 +35,6 @@
                             {% endfor %}
                         </ul>
                     </p>
-                    <a href="{% url 'wagtail_serve' 'info/features/' %}" class="explore-btn btn btn--full btn--transparent btn--transparent-bordered">{% trans "Explore All Modules" %}</a>
                 </div>
             {% endfor %}
         </div>

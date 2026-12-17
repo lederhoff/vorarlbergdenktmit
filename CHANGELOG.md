@@ -20,6 +20,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ### Changed
 
+- Fork "Vorarlberg mitdenken": platform design follows the corporate design of the State of Vorarlberg (Vorarlberg red, Calibri with Carlito fallback, state logo), landing page and footer rewritten, default platform name changed, fork translations enabled via `locale-fork`
 - Comment section: compact layout with connected replies
 - Header: help button opens the Learning Center sidebar; the header is sticky and hides when scrolling down
 - Learning Nuggets: start screen groups categories by editable permission levels and lists nuggets in collapsible categories; nuggets gained PNG icons and reading time `[breaking change]`

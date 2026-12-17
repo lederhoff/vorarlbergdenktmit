@@ -1,17 +1,18 @@
 // subset of bootstrap variables
-$brand-primary: #1A64CB !default;
-$brand-primary-dark: #281ACB !default;
+// Vorarlberg red (corporate design of the State of Vorarlberg)
+$brand-primary: #E60000 !default;
+$brand-primary-dark: #B30000 !default;
 
-$brand-primary-50: #E8EDFE;
-$brand-primary-100: #CDD8FD;
-$brand-primary-200: #4B88F9;
-$brand-primary-300: #0E438C;
-$brand-primary-400: #052552;
+$brand-primary-50: #FDECEC;
+$brand-primary-100: #F9CCCC;
+$brand-primary-200: #F06666;
+$brand-primary-300: #990000;
+$brand-primary-400: #4D0000;
 
 
-$brand-secondary: #1ABCCB !default;
+$brand-secondary: #6F6F6F !default;
 
-$brand-tertiary: #1E88E5 !default;
+$brand-tertiary: #404040 !default;
 
 /* Don't use variables but hex-values here as they should not be overwritten on organisation pages */
 $brand-success: #a3ef90 !default;
@@ -45,7 +46,7 @@ $dark:          $gray !default;
 
 $text-muted:    $text-color-gray !default;
 
-$blue-light: #d6eff9;
+$blue-light: #F2F2F2;
 $purple-light: #ecdbff;
 $green-light: #e0fbe2;
 
@@ -56,25 +57,25 @@ $print-link: #005cb4 !default;
 
 // $brand-primary-light: lighten($brand-primary, 20%);
 $brand-primary-tint: lighten($brand-primary, 20%) !default;
-$brand-primary-100: #cdd8fd !default;
+$brand-primary-100: #F9CCCC !default;
 // $brand-secondary-light: lighten($brand-secondary, 30%);
 $brand-secondary-tint: lighten($brand-secondary, 30%) !default;
 // $brand-tertiary-light: lighten($brand-tertiary, 30%);
 $brand-tertiary-tint: lighten($brand-tertiary, 30%) !default;
 
-$bg-brand-primary-100-15: rgba(205,216,253, 0.15);
+$bg-brand-primary-100-15: rgba(249, 204, 204, 0.15);
 $bg-light: #f7f7f7;
 // $background-tertiary: #DFF6FF;
-$bg-tertiary: #DFF6FF !default;
-$bg-gradient: linear-gradient(90deg, #281ACB 0%, #1ABCCB 94.67%);
+$bg-tertiary: #F2F2F2 !default;
+$bg-gradient: linear-gradient(90deg, #E60000 0%, #E60000 100%);
 
 $demi-bold: 600;
-$headings-font-weight: $demi-bold !default;
+$headings-font-weight: 700 !default;
 
 // $link-primary: #1A64CB;
 $link-color: $text-color !default;
 // $link-highlight: #281ACB;
-$link-hover-color: #281ACB !default;
+$link-hover-color: #B30000 !default;
 
 $border-radius: 0 !default;
 $border-color: $gray-lightest !default;
@@ -90,8 +91,10 @@ $feedback-color-consideration: #FFBB3E !default;
 $moderation-label-idea-bg: $brand-primary-100 !default;
 $moderation-label-comment-bg: #ffecda !default;
 
-$font-family-base: "SourceSansPro", sans-serif !default;
-$font-family-serif: "SourceSerifPro", serif !default;
+// Calibri is used where installed; Carlito is the metric-compatible open fallback
+$font-family-base: "Calibri", "Carlito", sans-serif !default;
+// headings use the same family as body text (no second typeface in the corporate design)
+$font-family-serif: "Calibri", "Carlito", sans-serif !default;
 
 $font-size-xxxl: 2.5rem !default; //40px
 $font-size-xxl: 2rem !default; // 32px

@@ -24,7 +24,7 @@
             --bs-pagination-hover-color: #000;
             --bs-pagination-hover-bg: #f5f5f5;
             --bs-pagination-hover-border-color: $gray-lightest;
-            --bs-pagination-active-color: #1A64CB;
+            --bs-pagination-active-color: #{$brand-primary};
             --bs-pagination-active-bg: #FFF;
             --bs-pagination-active-border-color: $gray-lightest;
             
@@ -67,7 +67,7 @@
                     left: -1px;
                     right: -1px;
                     height: 5px;
-                    background-color: #1A64CB;
+                    background-color: $brand-primary;
                     z-index: 1;
                 }
             }

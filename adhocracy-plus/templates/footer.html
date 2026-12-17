@@ -6,34 +6,24 @@
         <div class="footer__columns">
             <div class="footer__box footer__box--general w-100 w-xs-auto">
                 <a href="{% url 'wagtail_serve' '' %}" class="footer__logo-link">
-                    <img src="{% static 'images/adhocracy-short.svg' %}" alt="{{ settings.a4_candy_cms_settings.OrganisationSettings.platform_name }}" width="86" height="51" class="footer__logo" decoding="async" />
+                    <img src="{% static 'images/logo-vorarlberg.png' %}" alt="{% translate 'State of Vorarlberg' %}" class="footer__logo" decoding="async" />
                 </a>
                 <div class="footer__intro">
                     <p class="footer__intro-line">
-                        <strong class="footer__brand-name">{% translate "adhocracy.plus" %}</strong>
-                        {% translate "is a digital participation platform provided by" %}
-                        <a href="https://liqd.net/" class="footer__text-link">{% translate "Liquid Democracy" %}</a>.
+                        <strong class="footer__brand-name">{{ settings.a4_candy_cms_settings.OrganisationSettings.platform_name }}</strong>
+                        {% translate "is the digital participation platform for Vorarlberg." %}
                     </p>
                     <p class="footer__intro-line">
-                        {% translate "Interested in finding out more?" %}
-                        <a href="mailto:start@adhocracy.plus" class="footer__text-link">{% translate "Get in touch!" %}</a>
+                        {% translate "Built on the open source software" %}
+                        <a href="https://adhocracy.plus/" class="footer__text-link">adhocracy+</a>
+                        {% translate "by" %}
+                        <a href="https://liqd.net/" class="footer__text-link">Liquid Democracy</a>.
                     </p>
                 </div>
-                <a class="btn footer__btn-outline" href="https://github.com/liqd/adhocracy-plus">{% translate "Open Source" %}</a>
+                <a class="btn footer__btn-outline" href="https://github.com/lederhoff/vorarlbergdenktmit">{% translate "Source code" %}</a>
             </div>
 
-            <nav class="footer__box footer__box--about " aria-labelledby="footer-about-heading">
-                <h2 id="footer-about-heading" class="footer__heading">{% translate "About us" %}</h2>
-                <ul class="footer__link-list">
-                    <li><a href="{% url 'wagtail_serve' 'info/start/' %}">{% translate "Get started" %}</a></li>
-                    <li><a href="{% url 'wagtail_serve' 'info/news/' %}">{% translate "News" %}</a></li>
-                    <li><a href="{% url 'wagtail_serve' 'info/intro-workshops/' %}">{% translate "Workshops" %}</a></li>
-                    <li><a href="{% url 'wagtail_serve' 'info/features/' %}">{% translate "Features" %}</a></li>
-                    <li><a href="{% url 'wagtail_serve' 'info/support/' %}">{% translate "Donate" %}</a></li>
-                </ul>
-            </nav>
-
-            <nav class="footer__box footer__box--legal ms-auto ms-md-0" aria-labelledby="footer-legal-heading">
+            <nav class="footer__box footer__box--legal ms-auto" aria-labelledby="footer-legal-heading">
                 <h2 id="footer-legal-heading" class="footer__heading">{% translate "Legal" %}</h2>
                 <ul class="footer__link-list">
                     <li><a href="{% url 'wagtail_serve' 'info/datenschutz/' %}">{% translate "Data protection policy" %}</a></li>
@@ -41,39 +31,10 @@
                     <li><a href="{% url 'wagtail_serve' 'info/impressum/' %}">{% translate "Imprint" %}</a></li>
                 </ul>
             </nav>
- 
-            <nav class="footer__box footer__box--connect" aria-labelledby="footer-connect-heading">
-                <h2 id="footer-connect-heading" class="footer__heading">{% translate "Connect" %}</h2>
-                <p class="footer__connect-name">{% translate "Liquid Democracy" %}</p>
-                <ul class="footer__social">
-                    <li>
-                        <a href="mailto:start@adhocracy.plus" class="footer__social-link" aria-label="{% translate 'Email Liquid Democracy' %}">
-                            <i class="far fa-envelope" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/liquiddemocracy/" class="footer__social-link" rel="noopener noreferrer" target="_blank" aria-label="{% translate 'Liquid Democracy on Instagram (opens in new tab)' %}">
-                            <i class="fab fa-instagram" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.linkedin.com/company/liquid-democracy/" class="footer__social-link" rel="noopener noreferrer" target="_blank" aria-label="{% translate 'Liquid Democracy on LinkedIn (opens in new tab)' %}">
-                            <i class="fab fa-linkedin" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-
- 
-            <div class="footer__box footer__box--awards ms-auto ms-md-0">
-                <a href="https://reform-staat.org/experimente/loesungen-bewaehrt-vor-ort/" class="footer__award-link" rel="noopener noreferrer" target="_blank" aria-label="{% translate 'Bewährt vor Ort: adhocracy.plus (opens in new tab)' %}">
-                    <img src="{% static 'images/bewaehrt-vor-ort.png' %}" alt="" width="53" height="60" class="footer__award-img" decoding="async" />
-                </a>
-            </div>
         </div>
 
         <div class="footer__meta" aria-label="{% translate 'Copyright and legal links' %}">
-            <p class="footer__copyright">©2026 {% translate "LIQUID DEMOCRACY" %}</p>
+            <p class="footer__copyright">© {% now "Y" %} {{ settings.a4_candy_cms_settings.OrganisationSettings.platform_name }}</p>
             <ul class="footer__meta-links">
                 <li><a href="{% url 'wagtail_serve' 'info/datenschutz/' %}">{% translate "Data protection policy" %}</a></li>
                 <li><a href="{% url 'wagtail_serve' 'info/nutzungsbedingungen/' %}">{% translate "Terms of use" %}</a></li>

@@ -61,10 +61,15 @@ $header-upper-ribbon-gap: 12px;
     width: auto;
 }
 
-// Compact "a+" mark for mobile; the full wordmark is shown from the md
-// breakpoint up (see header.html).
-.header-upper__brand-img.header-upper__brand-img--short {
-    height: 1.5rem;
+// Platform name next to the state logo, separated by a thin rule.
+.header-upper__brand-name {
+    border-left: 1px solid $grey-300;
+    color: $text-color;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    margin-left: 0.75rem;
+    padding-left: 0.75rem;
+    white-space: nowrap;
 }
 
 .header-upper__lang,
@@ -114,7 +119,11 @@ $header-upper-ribbon-gap: 12px;
 
 @media screen and (min-width: $breakpoint) {
     .header-upper__brand-img {
-        height: 2.5rem;
+        height: 2.75rem;
+    }
+
+    .header-upper__brand-name {
+        font-size: $font-size-md;
     }
 }
 
