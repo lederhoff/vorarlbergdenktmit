@@ -79,3 +79,12 @@ msgstr "Testsystem"
 
 msgid "This is not an official service of the State of Vorarlberg. All content is for testing only."
 msgstr "Dies ist kein offizielles Angebot des Landes Vorarlberg. Alle Inhalte dienen nur zum Testen."
+
+msgid "Current participation"
+msgstr "Aktuelle Beteiligungen"
+
+msgid "Have your say on these projects"
+msgstr "Hier können Sie gerade mitreden"
+
+msgid "View current participation"
+msgstr "Aktuelle Beteiligungen ansehen"

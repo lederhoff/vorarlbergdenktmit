@@ -15,6 +15,12 @@
                 {% trans 'Create an account' %}
             </a>
             {% endif %}
+            {% if current_projects %}
+            <a href="#current-projects" class="btn lp-hero-btn lp-hero-btn--outline">
+                <i class="fa fa-arrow-down" aria-hidden="true"></i>
+                {% trans 'View current participation' %}
+            </a>
+            {% endif %}
             <a href="#participation-formats" class="btn lp-hero-btn lp-hero-btn--outline">
                 <i class="fa fa-arrow-down" aria-hidden="true"></i>
                 {% trans 'How participation works' %}

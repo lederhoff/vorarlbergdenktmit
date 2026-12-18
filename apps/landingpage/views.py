@@ -6,8 +6,32 @@ from django.utils.translation import gettext_lazy as _
 from apps.cms.contacts.models import FormPage
 from apps.cms.news.models import NewsIndexPage
 from apps.cms.pages.models import SimplePage
+from apps.organisations.models import Organisation
 
 from .models import StatisticsItem
+
+# Number of project tiles shown on the landing page.
+MAX_LANDING_PROJECTS = 6
+
+
+def get_current_projects(user):
+    """Return running projects of all organisations the user may see.
+
+    Falls back to upcoming projects when nothing is running. Visibility is
+    delegated to Organisation.get_projects_list, so private and draft projects
+    stay hidden exactly as on the organisation pages.
+    """
+    active_projects = []
+    future_projects = []
+    for organisation in Organisation.objects.all():
+        active, future, _past = organisation.get_projects_list(user)
+        active_projects.extend(active)
+        future_projects.extend(future)
+
+    if active_projects:
+        active_projects.sort(key=lambda project: project.project_end)
+        return active_projects[:MAX_LANDING_PROJECTS]
+    return future_projects[:MAX_LANDING_PROJECTS]
 
 
 def landing_view(request):
@@ -96,5 +120,6 @@ def landing_view(request):
             "news": news_block,
             "faq_page": faq_page,
             "modules": modules,
+            "current_projects": get_current_projects(request.user),
         },
     )

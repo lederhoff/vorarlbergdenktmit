@@ -5,6 +5,9 @@
     <div>
     
     {% include "hero.html" %}
+    {% if current_projects %}
+        {% include "current_projects.html" %}
+    {% endif %}
     {% include "modules_preview.html" %}
     {% if news %}
         {% include "news.html" with value=news %}

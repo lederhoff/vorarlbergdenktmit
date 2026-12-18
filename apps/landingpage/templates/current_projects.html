@@ -1,0 +1,10 @@
+{% load i18n a4_candy_project_tags %}
+
+<div class="lp-section lp-current-projects" id="current-projects">
+    {% include "section_header.html" with header=_("Current participation") subheader=_("Have your say on these projects") %}
+    <ul class="l-tiles-3 lp-current-projects__list">
+        {% for project in current_projects %}
+            {% include 'a4_candy_projects/includes/project_list_tile.html' with object=project project=project orientation='vertical' type='project' url=project|project_url %}
+        {% endfor %}
+    </ul>
+</div>
